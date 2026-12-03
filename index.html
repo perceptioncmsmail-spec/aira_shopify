@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIRA Sensory Wellness | Design The Moment</title>
+<meta name="description" content="AIRA Sensory Wellness – botanical inhalers from India's spice coast and blue hills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   AIRA – Light modern theme tokens
+   ========================================================= */
+:root{
+  --bg:#fbf8f4;
+  --card:#ffffff;
+  --blush:#f6ebe4;     /* Malabar tint */
+  --blush-2:#efd9cc;
+  --sage:#e7f0ec;      /* Nilgiri tint */
+  --sage-2:#cfe1d9;
+  --cream:#f4eee6;
+  --cocoa:#8a5a4e;
+  --teal:#4f7f78;
+  --gold:#c9a06a;
+  --ink:#2b2421;
+  --muted:#8b7f78;
+  --line:rgba(43,36,33,.09);
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1280px,92%);margin-inline:auto}
+.serif{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.01em}
+.serif em{font-style:italic}
+.pill-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.45rem .9rem;border-radius:100px;background:var(--card);border:1px solid var(--line)}
+.pill-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,160,106,.2);animation:ping 2s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 7px rgba(201,160,106,0)}}
+
+.btn{display:inline-flex;align-items:center;gap:.8rem;padding:.55rem .6rem .55rem 1.5rem;border-radius:100px;font-size:.86rem;font-weight:600;background:var(--ink);color:#fff;transition:transform .4s var(--spring),box-shadow .4s;will-change:transform}
+.btn .ico{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn .ico svg{width:15px;height:15px}
+.btn:hover{box-shadow:0 14px 30px -10px rgba(43,36,33,.45)}
+.btn:hover .ico{transform:rotate(-45deg)}
+.btn.light{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.light .ico{background:var(--ink);color:#fff}
+.btn.plain{padding:.9rem 1.6rem}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(36px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}.reveal[data-d="3"]{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+
+/* ---------- Preloader (jar fills) ---------- */
+.loader{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-jar{width:70px;height:84px;border:2px solid var(--ink);border-radius:8px 8px 18px 18px;position:relative;overflow:hidden}
+.loader-jar::before{content:"";position:absolute;left:-6px;right:-6px;top:-14px;height:12px;background:var(--ink);border-radius:6px;transform:translateY(-30px);animation:lid 1.6s var(--spring) .9s forwards}
+.loader-jar i{position:absolute;left:-50%;width:200%;height:120%;bottom:-120%;background:linear-gradient(var(--gold),var(--cocoa));border-radius:40%;animation:fillL 1.2s var(--ease) forwards,wave 2s linear infinite}
+@keyframes fillL{to{bottom:-35%}}
+@keyframes wave{to{transform:rotate(360deg)}}
+@keyframes lid{to{transform:translateY(12px)}}
+.loader p{margin-top:1.2rem;font-family:var(--serif);font-size:1.6rem;letter-spacing:.2em;text-align:center}
+
+/* ---------- Cursor (desktop) ---------- */
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:multiply}
+.cursor.big{width:54px;height:54px;background:rgba(201,160,106,.25)}
+@media (pointer:coarse){.cursor{display:none}}
+
+/* =========================================================
+   Announcement + floating glass nav
+   ========================================================= */
+.announce{background:var(--ink);color:#f1e6d8;font-size:.74rem;font-weight:500;overflow:hidden;white-space:nowrap}
+.announce-track{display:inline-flex;gap:3rem;padding:.6rem 0;animation:marquee 30s linear infinite}
+.announce-track span::after{content:"✦";margin-left:3rem;color:var(--gold)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.header{position:sticky;top:12px;z-index:60;padding:0 4%;margin-top:12px}
+.nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.6rem .7rem .6rem 1.4rem;border-radius:100px;background:rgba(255,255,255,.65);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px -20px rgba(43,36,33,.25);transition:transform .5s var(--ease)}
+.header.hide .nav{transform:translateY(-140%)}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo svg{width:28px;height:28px;color:var(--cocoa)}
+.logo b{font-family:var(--serif);font-size:1.7rem;font-weight:400;letter-spacing:.16em}
+.menu{display:flex;gap:.3rem;font-size:.86rem;font-weight:500;position:relative}
+.menu a{padding:.55rem 1rem;border-radius:100px;transition:background .3s}
+.menu a:hover{background:var(--cream)}
+.icons{display:flex;gap:.4rem;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:background .3s}
+.icon-btn:hover{background:var(--cream)}
+.icon-btn svg{width:19px;height:19px}
+.cart-btn{background:var(--ink);color:#fff;position:relative}
+.cart-btn:hover{background:var(--cocoa)}
+.cart-count{position:absolute;top:-3px;right:-3px;background:var(--gold);color:#fff;font-size:.62rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff}
+.cart-count.bump{animation:bump .5s var(--spring)}
+@keyframes bump{50%{transform:scale(1.6)}}
+.burger{display:none}
+
+/* =========================================================
+   Hero slider (light)
+   ========================================================= */
+.hero{padding:1.2rem 0 0}
+.hero-frame{position:relative;height:min(84vh,780px);min-height:600px;border-radius:40px;overflow:hidden;margin:0 auto;width:min(1360px,96%)}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;padding:0 5%;opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 1s}
+.slide.active{opacity:1;visibility:visible;z-index:2}
+.slide[data-theme="malabar"]{background:var(--blush)}
+.slide[data-theme="nilgiri"]{background:var(--sage)}
+.slide[data-theme="duo"]{background:var(--cream)}
+/* soft animated blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;animation:float 14s ease-in-out infinite;pointer-events:none}
+.slide[data-theme="malabar"] .b1{background:#f1c9b3}.slide[data-theme="malabar"] .b2{background:#fbe4c9}
+.slide[data-theme="nilgiri"] .b1{background:#bcdccd}.slide[data-theme="nilgiri"] .b2{background:#e3f1d6}
+.slide[data-theme="duo"] .b1{background:#f0d6c6}.slide[data-theme="duo"] .b2{background:#cfe3da}
+.b1{width:480px;height:480px;left:-120px;top:-140px}
+.b2{width:420px;height:420px;right:20%;bottom:-180px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(60px,40px) scale(1.1)}}
+.giant{position:absolute;right:-1%;bottom:-6%;font-family:var(--serif);font-size:clamp(10rem,24vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(43,36,33,.08);pointer-events:none;z-index:0;letter-spacing:.04em}
+.slide-copy{position:relative;z-index:2}
+.slide-copy h1{font-size:clamp(3.4rem,7.2vw,7rem);margin:1.4rem 0 1rem}
+.slide-copy h1 em{color:var(--cocoa)}
+.slide[data-theme="nilgiri"] h1 em{color:var(--teal)}
+.slide-copy p{max-width:420px;color:#5f5550;margin-bottom:2rem;font-size:1.02rem}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line > *{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.slide.active .line > *{transform:none}
+.slide.active .line:nth-child(2) > *{transition-delay:.12s}
+.slide.active .line:nth-child(3) > *{transition-delay:.24s}
+.slide.active .line:nth-child(4) > *{transition-delay:.36s}
+.slide-media{position:relative;z-index:2;height:78%;border-radius:32px;overflow:hidden;transform:scale(.9) rotate(2deg);opacity:0;transition:transform 1.2s var(--ease) .15s,opacity 1s .15s;box-shadow:0 40px 80px -40px rgba(43,36,33,.4)}
+.slide.active .slide-media{transform:none;opacity:1}
+.slide-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.slide.active .slide-media img{animation:kb 9s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.split{display:grid;grid-template-columns:1fr 1fr;height:100%;gap:6px;background:#fff}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem .6rem .6rem;border-radius:100px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.78rem;font-weight:600;box-shadow:0 10px 30px -12px rgba(0,0,0,.2);animation:bob 5s ease-in-out infinite;opacity:0;transition:opacity .8s .9s}
+.slide.active .chip{opacity:1}
+.chip span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:.8rem}
+.chip.c1{left:46%;top:18%}
+.chip.c2{right:7%;bottom:14%;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.hero-ui{position:absolute;z-index:5;left:5%;bottom:2rem;display:flex;align-items:center;gap:1rem}
+.dots{display:flex;gap:.5rem;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);padding:.7rem .9rem;border-radius:100px}
+.dot{width:8px;height:8px;border-radius:100px;background:rgba(43,36,33,.2);position:relative;overflow:hidden;transition:width .5s var(--ease)}
+.dot.active{width:42px}
+.dot i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.dot.active i{animation:prog 6s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.arrow{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);display:grid;place-items:center;transition:background .3s,transform .4s var(--spring)}
+.arrow:hover{background:var(--ink);color:#fff;transform:scale(1.08)}
+.arrow svg{width:16px}
+
+/* =========================================================
+   Trust strip
+   ========================================================= */
+.trust{padding:3rem 0 1rem}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.t-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.4rem;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--spring),box-shadow .5s}
+.t-item:hover{transform:translateY(-6px);box-shadow:0 20px 40px -24px rgba(43,36,33,.3)}
+.t-item .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--cream);color:var(--cocoa)}
+.t-item svg{width:22px}
+.t-item b{display:block;font-size:.92rem}
+.t-item small{color:var(--muted);font-size:.78rem}
+
+/* =========================================================
+   Section heads
+   ========================================================= */
+.section{padding:6.5rem 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.head h2{font-size:clamp(2.8rem,5.2vw,4.6rem);margin-top:1rem}
+.head h2 em{color:var(--cocoa)}
+.head p{max-width:360px;color:var(--muted)}
+
+/* =========================================================
+   Jar filling animation section
+   ========================================================= */
+.fill-sec{background:linear-gradient(180deg,var(--bg),var(--cream))}
+.fill-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center}
+.fill-stage{position:relative;aspect-ratio:1/1;border-radius:40px;background:radial-gradient(circle at 50% 60%,#fff 0,var(--blush) 70%);overflow:hidden;transition:background 1s}
+.fill-stage.nilgiri{background:radial-gradient(circle at 50% 60%,#fff 0,var(--sage) 70%)}
+.fill-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.fill-tag{position:absolute;top:1.4rem;left:1.4rem;z-index:2}
+.fill-pct{position:absolute;bottom:1.4rem;right:1.6rem;font-family:var(--serif);font-size:3.4rem;line-height:1;color:rgba(43,36,33,.8)}
+.fill-pct small{font-size:1.2rem}
+.steps{display:grid;gap:.8rem;margin:2rem 0 2.4rem}
+.step{display:flex;gap:1.2rem;align-items:center;padding:1.1rem 1.3rem;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.5);transition:all .5s var(--ease)}
+.step .n{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;background:var(--cream);transition:all .5s var(--ease)}
+.step b{display:block;font-size:.98rem}
+.step small{color:var(--muted)}
+.step.on{background:#fff;box-shadow:0 18px 40px -24px rgba(43,36,33,.35);transform:translateX(10px)}
+.step.on .n{background:var(--ink);color:#fff}
+.bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:.5rem}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+
+/* =========================================================
+   Products (bento cards)
+   ========================================================= */
+.tabs{display:inline-flex;gap:.3rem;padding:.35rem;border-radius:100px;background:var(--card);border:1px solid var(--line);position:relative}
+.tab{position:relative;z-index:2;padding:.6rem 1.2rem;border-radius:100px;font-size:.82rem;font-weight:600;transition:color .4s}
+.tab.active{color:#fff}
+.tab-pill{position:absolute;z-index:1;top:.35rem;bottom:.35rem;border-radius:100px;background:var(--ink);transition:left .5s var(--spring),width .5s var(--spring)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{border-radius:var(--r);padding:.7rem;background:var(--card);border:1px solid var(--line);transition:transform .6s var(--spring),box-shadow .6s;position:relative}
+.card:hover{transform:translateY(-10px);box-shadow:0 40px 70px -40px rgba(43,36,33,.4)}
+.card.hide{display:none}
+.card-media{position:relative;aspect-ratio:1/1.05;border-radius:22px;overflow:hidden}
+.card[data-cat="warm"] .card-media{background:var(--blush)}
+.card[data-cat="fresh"] .card-media{background:var(--sage)}
+.card[data-cat="gift"] .card-media{background:var(--cream)}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.card-media .alt{opacity:0;transform:scale(1.1)}
+.card:hover .main{opacity:0;transform:scale(1.1)}
+.card:hover .alt{opacity:1;transform:scale(1)}
+.badge{position:absolute;z-index:2;top:.9rem;left:.9rem;font-size:.7rem;font-weight:700;padding:.4rem .8rem;border-radius:100px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
+.wish{position:absolute;z-index:2;top:.9rem;right:.9rem;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .4s var(--spring)}
+.wish:hover{transform:scale(1.12)}
+.wish svg{width:17px}
+.wish.on svg{fill:#d0675b;color:#d0675b}
+.card-body{padding:1.2rem .7rem .5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.card-body small{color:var(--muted);font-size:.78rem}
+.card-body h3{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.05}
+.notes{display:flex;gap:.35rem;flex-wrap:wrap;margin:.5rem 0 .2rem}
+.notes span{font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:100px;background:var(--cream)}
+.price{font-weight:700;font-size:1.05rem}
+.price s{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.3rem}
+.add{width:50px;height:50px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s var(--spring),background .3s}
+.add:hover{transform:scale(1.1) rotate(90deg);background:var(--cocoa)}
+.add svg{width:20px}
+
+/* =========================================================
+   Before / After (nasal airway)
+   ========================================================= */
+.ba-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+.compare{position:relative;aspect-ratio:4/3.4;border-radius:40px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;--pos:50%;box-shadow:0 40px 80px -50px rgba(43,36,33,.45)}
+.compare svg{position:absolute;inset:0;width:100%;height:100%}
+.compare .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 20px rgba(0,0,0,.15)}
+.handle i{position:absolute;top:50%;left:50%;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.handle i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.5);opacity:0}}
+.handle svg{width:22px}
+.tag{position:absolute;top:1.3rem;z-index:3;font-size:.74rem;font-weight:700;padding:.5rem 1rem;border-radius:100px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px)}
+.tag.l{left:1.3rem}.tag.r{right:1.3rem;background:var(--ink);color:#fff}
+.ba-copy h2{font-size:clamp(2.8rem,5vw,4.4rem);margin:1rem 0 1.2rem}
+.ba-copy h2 em{color:var(--teal)}
+.ba-copy > p{color:var(--muted);margin-bottom:2rem}
+.mood{display:grid;gap:1rem;margin-bottom:2.2rem}
+.mood-row{display:grid;grid-template-columns:90px 1fr 0;align-items:center;gap:1rem;font-size:.85rem;font-weight:600}
+.mood-row .track{height:8px;border-radius:8px;background:var(--cream);overflow:hidden}
+.mood-row .track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--cocoa));width:0;transition:width .3s var(--ease)}
+.mood-row span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.ba-note{font-size:.72rem;color:var(--muted);margin-top:1rem;text-align:center}
+/* before/after micro-animations */
+.wisp{stroke-dasharray:8 10;animation:flow 2.4s linear infinite}
+.wisp.w2{animation-duration:3s}.wisp.w3{animation-duration:3.6s}
+@keyframes flow{to{stroke-dashoffset:-72}}
+.leaf{animation:drift 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.leaf.l2{animation-delay:-2s}.leaf.l3{animation-delay:-4s}
+@keyframes drift{50%{transform:translate(-8px,-12px) rotate(20deg)}}
+.scribble{animation:jitter .25s steps(2) infinite}
+@keyframes jitter{50%{transform:translate(1.5px,-1px)}}
+.glow{animation:breathe 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.75}}
+
+/* =========================================================
+   Marquee
+   ========================================================= */
+.marq{padding:2.2rem 0;overflow:hidden;white-space:nowrap;border-block:1px solid var(--line)}
+.marq-track{display:inline-flex;gap:2.4rem;animation:marquee 36s linear infinite;font-family:var(--serif);font-size:clamp(2rem,4vw,3.4rem)}
+.marq-track span{display:inline-flex;align-items:center;gap:2.4rem}
+.marq-track span:nth-child(even){font-style:italic;color:var(--cocoa)}
+.marq-track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold-2,#e8d3b5)}
+.marq:hover .marq-track{animation-play-state:paused}
+
+/* =========================================================
+   Blog (bento)
+   ========================================================= */
+.blog{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:1.4rem}
+.post{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;transition:transform .6s var(--spring),box-shadow .6s}
+.post:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(43,36,33,.4)}
+.post.big{grid-row:1/3;flex-direction:column}
+.post .pm{overflow:hidden;position:relative}
+.post.big .pm{flex:1;min-height:340px}
+.post:not(.big) .pm{width:42%;flex:none}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.post:hover img{transform:scale(1.08)}
+.post .pb{padding:1.6rem 1.8rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+.meta{display:flex;gap:.6rem;align-items:center;font-size:.74rem;color:var(--muted);font-weight:600}
+.meta b{padding:.25rem .7rem;border-radius:100px;background:var(--blush);color:var(--cocoa)}
+.post h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.1}
+.post.big h3{font-size:2.5rem}
+.post p{color:var(--muted);font-size:.9rem}
+.read{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700}
+.read svg{width:14px;transition:transform .4s var(--ease)}
+.post:hover .read svg{transform:translateX(5px)}
+
+/* =========================================================
+   Newsletter + footer
+   ========================================================= */
+.nl{border-radius:40px;padding:5rem 2rem;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blush),var(--sage))}
+.nl .blob{opacity:.6}
+.nl h2{font-size:clamp(2.6rem,5vw,4.4rem);margin:1rem 0}
+.nl p{color:#5f5550;margin-bottom:2rem}
+.nl-form{display:flex;max-width:500px;margin:0 auto;background:#fff;border-radius:100px;padding:.4rem;box-shadow:0 20px 40px -24px rgba(43,36,33,.35);position:relative;z-index:2}
+.nl-form input{flex:1;border:0;outline:0;background:none;font:inherit;padding:0 1.3rem}
+footer{padding:5rem 0 2rem;font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.foot h5{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+.foot ul{list-style:none;display:grid;gap:.6rem}
+.foot ul a{position:relative}
+.foot ul a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.foot ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.foot .about{color:var(--muted);margin:1rem 0 1.4rem;max-width:300px}
+.socials{display:flex;gap:.5rem}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .4s var(--spring)}
+.socials a:hover{background:var(--ink);color:#fff;transform:translateY(-4px)}
+.socials svg{width:17px}
+.big-word{font-family:var(--serif);font-size:clamp(6rem,22vw,20rem);line-height:.8;text-align:center;letter-spacing:.08em;background:linear-gradient(180deg,var(--ink) 30%,rgba(43,36,33,.05));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.5rem}
+.copy{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--line);padding-top:1.6rem}
+
+/* toast + fly */
+.toast{position:fixed;left:50%;bottom:1.5rem;z-index:300;background:var(--ink);color:#fff;padding:.6rem 1.3rem .6rem .6rem;border-radius:100px;display:flex;align-items:center;gap:.8rem;font-size:.86rem;font-weight:600;transform:translate(-50%,180%);visibility:hidden;transition:transform .6s var(--spring),visibility .6s}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.fly{position:fixed;z-index:400;width:56px;height:56px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:all .85s cubic-bezier(.6,-.28,.74,.05)}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width:1000px){
+  .menu{display:none}
+  .burger{display:grid}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 10px);left:4%;right:4%;padding:1rem;border-radius:24px;background:rgba(255,255,255,.95);box-shadow:0 20px 40px -20px rgba(0,0,0,.25)}
+  .hero-frame{height:auto;min-height:0}
+  .slide{position:relative;grid-template-columns:1fr;padding:2rem 6% 6rem;gap:1.5rem;display:none}
+  .slide.active{display:grid}
+  .slide-media{height:340px;order:-1}
+  .chip.c1{left:auto;right:8%;top:6%}
+  .chip.c2{bottom:auto;top:250px;left:8%;right:auto}
+  .giant{display:none}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .fill-wrap,.ba-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .products{grid-template-columns:1fr 1fr}
+  .blog{grid-template-columns:1fr;grid-template-rows:auto}
+  .post.big{grid-row:auto}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .icons .hide-sm{display:none}
+  .section{padding:4.5rem 0}
+  .trust-grid,.products{grid-template-columns:1fr}
+  .post:not(.big){flex-direction:column}
+  .post:not(.big) .pm{width:100%;height:220px}
+  .tabs{overflow-x:auto;max-width:100%}
+  .mood-row{grid-template-columns:70px 1fr 40px}
+  .foot{grid-template-columns:1fr}
+}
+
+/* airway animation */
+.air{stroke-dasharray:10 12;animation:flow 1.6s linear infinite}
+.air.a2{animation-duration:2.1s}.air.a3{animation-duration:2.6s}
+.air.stuck{animation:none;stroke-dasharray:6 8}
+.clog{animation:jitter .6s steps(2) infinite}
+/* ingredients */
+.ing-sec{background:linear-gradient(180deg,var(--bg),var(--sage) 140%)}
+.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.ing{padding:1.8rem;border-radius:var(--r);background:rgba(255,255,255,.7);border:1px solid var(--line);transition:transform .5s var(--spring),box-shadow .5s,background .5s;position:relative;overflow:hidden}
+.ing:hover{transform:translateY(-8px);background:#fff;box-shadow:0 30px 50px -30px rgba(43,36,33,.35)}
+.ing-ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:1.4rem;background:var(--sage);color:var(--teal);margin-bottom:1.1rem;transition:transform .6s var(--spring)}
+.ing:hover .ing-ic{transform:rotate(-12deg) scale(1.12)}
+.ing:nth-child(even) .ing-ic{background:var(--blush);color:var(--cocoa)}
+.ing h4{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.1}
+.ing p{color:var(--muted);font-size:.9rem;margin:.4rem 0 1rem}
+.ing .in{font-size:.7rem;font-weight:700;padding:.3rem .7rem;border-radius:100px;background:var(--cream)}
+/* how to use */
+.howto{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem}
+.how-card{padding:3rem;border-radius:40px;background:var(--blush)}
+.how-card h2{font-size:clamp(2.4rem,4.4vw,3.8rem);margin:1rem 0 2rem}
+.how-card h2 em{color:var(--cocoa)}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.hs{background:#fff;border-radius:22px;padding:1.4rem;transition:transform .5s var(--spring)}
+.hs:hover{transform:translateY(-6px)}
+.hs span{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-bottom:.9rem}
+.hs b{display:block}.hs small{color:var(--muted)}
+.safety{padding:2.6rem;border-radius:40px;background:#fff;border:1px solid var(--line)}
+.s-ic{width:46px;height:46px;border-radius:50%;background:#fbeee0;color:#b7793d;display:grid;place-items:center;font-weight:800;font-size:1.2rem;margin-bottom:1.2rem}
+.safety h4{font-family:var(--serif);font-weight:400;font-size:2rem;margin-bottom:1rem}
+.safety ul{list-style:none;display:grid;gap:.8rem}
+.safety li{padding-left:1.6rem;position:relative;font-size:.92rem;color:#5f5550}
+.safety li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media (max-width:1000px){.ing-grid{grid-template-columns:1fr 1fr}.howto{grid-template-columns:1fr}}
+@media (max-width:620px){.ing-grid,.how-steps{grid-template-columns:1fr}.how-card,.safety{padding:2rem}}
+</style>
+</head>
+<body>
+
+<!-- ============ PRELOADER: jar filling ============ -->
+<div class="loader" id="loader"><div><div class="loader-jar"><i></i></div><p>AIRA</p></div></div>
+<div class="cursor" id="cursor"></div>
+
+<!-- ============ ANNOUNCEMENT ============ -->
+<div class="announce">
+  <div class="announce-track">
+    <span>Free shipping above ₹999</span><span>Discovery Duo: save 15%</span><span>100% whole botanicals</span><span>Hand-filled in small batches</span>
+    <span>Free shipping above ₹999</span><span>Discovery Duo: save 15%</span><span>100% whole botanicals</span><span>Hand-filled in small batches</span>
+  </div>
+</div>
+
+<!-- ============ FLOATING NAV ============ -->
+<header class="header" id="header">
+  <div class="nav">
+    <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16M4 16h16"/></svg></button>
+    <a href="/" class="logo" aria-label="AIRA home">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 4c-6 6 4 9-2 15s-9 4-9 10"/><path d="M20 30c-5-2-7-7-4-11 3 3 8 3 10 0 3 5 0 10-6 11z"/><path d="M20 30v6"/></svg>
+      <b>AIRA</b>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="/collections/all">Shop</a>
+      <a href="#ritual">The Ritual</a>
+      <a href="#feel">Breathe Easy</a>
+      <a href="/blogs/journal">Journal</a>
+      <a href="/pages/about">Our Story</a>
+    </nav>
+    <div class="icons">
+      <button class="icon-btn hide-sm" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="/account" class="icon-btn hide-sm" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a href="/cart" class="icon-btn cart-btn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO SLIDER ============ -->
+<section class="hero">
+  <div class="hero-frame" id="hero">
+    <div class="slide active" data-theme="malabar">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="giant">aira</div>
+      <div class="slide-copy">
+        <span class="line"><span class="pill-label">New launch · Herbal Inhaler</span></span>
+        <span class="line"><h1 class="serif">Malabar,<br><em>warmly spiced.</em></h1></span>
+        <span class="line"><p>Clove, camphor and tulsi in a warm herbal inhaler. Unscrew, breathe in, and feel refreshed in seconds.</p></span>
+        <span class="line"><span class="ctas"><a href="/products/malabar" class="btn">Shop Malabar <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="#ritual" class="btn light plain">See the ritual</a></span></span>
+      </div>
+      <div class="slide-media"><img src="assets/malabar.jpg" alt="AIRA Malabar spiced botanical inhaler"></div>
+      <div class="chip c1"><span>✦</span>Clove + camphor</div>
+      <div class="chip c2"><span>🌿</span>Natural aromatics</div>
+    </div>
+
+    <div class="slide" data-theme="nilgiri">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="giant">aira</div>
+      <div class="slide-copy">
+        <span class="line"><span class="pill-label">Bestseller · Cooling Inhaler</span></span>
+        <span class="line"><h1 class="serif">Nilgiri,<br><em>cool &amp; clear.</em></h1></span>
+        <span class="line"><p>Eucalyptus, menthol and peppermint. A strong cooling breath that helps a stuffy nose feel clear.</p></span>
+        <span class="line"><span class="ctas"><a href="/products/nilgiri" class="btn">Shop Nilgiri <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="#feel" class="btn light plain">Breathe easy</a></span></span>
+      </div>
+      <div class="slide-media"><img src="assets/nilgiri.jpg" alt="AIRA Nilgiri high-altitude botanical inhaler"></div>
+      <div class="chip c1"><span>❄</span>Menthol cool</div>
+      <div class="chip c2"><span>🌿</span>Nilgiri eucalyptus</div>
+    </div>
+
+    <div class="slide" data-theme="duo">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="giant">aira</div>
+      <div class="slide-copy">
+        <span class="line"><span class="pill-label">Gift set · Save 15%</span></span>
+        <span class="line"><h1 class="serif">Design<br><em>the moment.</em></h1></span>
+        <span class="line"><p>One warm, one cooling. Keep one at your desk and one in your bag for whenever you need a clear, fresh breath.</p></span>
+        <span class="line"><span class="ctas"><a href="/products/discovery-duo" class="btn">Shop the Duo <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></span></span>
+      </div>
+      <div class="slide-media"><div class="split"><img src="assets/malabar-jar.jpg" alt="Malabar jar"><img src="assets/nilgiri-jar.jpg" alt="Nilgiri jar"></div></div>
+      <div class="chip c1"><span>🎁</span>Gift ready</div>
+      <div class="chip c2"><span>2×</span>Warm + cool</div>
+    </div>
+
+    <div class="hero-ui">
+      <button class="arrow" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="t-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/></svg></div><div><b>Plant aromatics</b><small>Menthol, camphor, eucalyptus</small></div></div>
+    <div class="t-item reveal" data-d="1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div><div><b>Muslin wrapped</b><small>Breathable cloth pouch</small></div></div>
+    <div class="t-item reveal" data-d="2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><b>Instant refresh</b><small>Unscrew · inhale · close</small></div></div>
+    <div class="t-item reveal" data-d="3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><b>Pocket-sized</b><small>Desk, bag or travel</small></div></div>
+  </div>
+</section>
+
+<!-- ============ JAR FILLING ANIMATION ============ -->
+<section class="section fill-sec" id="ritual">
+  <div class="container fill-wrap">
+    <div class="fill-stage reveal" id="fillStage">
+      <span class="pill-label fill-tag" id="fillName">Now filling · Malabar</span>
+      <svg viewBox="0 0 400 400" aria-label="Animation of a glass jar being filled with botanicals">
+        <defs>
+          <clipPath id="jarClip"><rect x="112" y="150" width="176" height="200" rx="34"/></clipPath>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+          <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1"><stop id="fg1" offset="0" stop-color="#b07a5c"/><stop id="fg2" offset="1" stop-color="#6e4335"/></linearGradient>
+          <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></pattern>
+        </defs>
+        <!-- shadow -->
+        <ellipse cx="200" cy="362" rx="110" ry="12" fill="rgba(43,36,33,.12)"/>
+        <!-- falling botanicals layer -->
+        <g id="particles"></g>
+        <!-- fill inside jar -->
+        <g clip-path="url(#jarClip)">
+          <g id="fillLevel" transform="translate(0,360)">
+            <path id="wave" d="M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 T250 10 T300 10 T350 10 T400 10 T450 10 T500 10 T550 10 T600 10 V260 H0Z" fill="url(#fillGrad)"/>
+            <path d="M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 T250 10 T300 10 T350 10 T400 10 T450 10 T500 10 T550 10 T600 10 V260 H0Z" fill="url(#mesh)"/>
+          </g>
+        </g>
+        <!-- jar glass -->
+        <rect x="112" y="150" width="176" height="200" rx="34" fill="url(#glass)" stroke="#2b2421" stroke-opacity=".55" stroke-width="2.5"/>
+        <rect x="128" y="134" width="144" height="20" rx="8" fill="rgba(255,255,255,.6)" stroke="#2b2421" stroke-opacity=".55" stroke-width="2.5"/>
+        <path d="M130 180 Q126 250 134 320" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8" fill="none"/>
+        <!-- label -->
+        <g id="label" style="transform-origin:200px 290px;transform:scaleX(0)">
+          <rect x="114" y="250" width="172" height="74" fill="#6e4335" id="labelBg"/>
+          <text x="200" y="276" text-anchor="middle" font-family="Manrope" font-size="9" letter-spacing="2" fill="#e8cfa9">AIRA SENSORY WELLNESS</text>
+          <text x="200" y="305" text-anchor="middle" font-family="Instrument Serif,Georgia" font-size="26" letter-spacing="3" fill="#f6e6cf" id="labelName">MALABAR</text>
+        </g>
+        <!-- lid -->
+        <g id="lid" transform="translate(0,-200)">
+          <rect x="120" y="112" width="160" height="30" rx="10" fill="#fff" stroke="#2b2421" stroke-opacity=".55" stroke-width="2.5"/>
+          <ellipse cx="200" cy="112" rx="80" ry="7" fill="#f4eee6" stroke="#2b2421" stroke-opacity=".4" stroke-width="2"/>
+          <circle cx="200" cy="127" r="7" fill="none" stroke="#c9a06a" stroke-width="2"/>
+        </g>
+        <!-- sparkles at the end -->
+        <g id="spark" opacity="0" fill="#c9a06a">
+          <path d="M310 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path d="M92 190l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+        </g>
+      </svg>
+      <div class="fill-pct"><span id="pct">0</span><small>%</small></div>
+    </div>
+
+    <div>
+      <span class="pill-label reveal">The ritual, made by hand</span>
+      <h2 class="serif reveal" data-d="1" style="font-size:clamp(2.8rem,5.2vw,4.6rem);margin-top:1rem">From botanicals<br>to <em style="color:var(--cocoa)">your jar.</em></h2>
+      <div class="steps reveal" data-d="2">
+        <div class="step" data-step="0"><span class="n">01</span><div style="flex:1"><b>Aromatic herbs in</b><small>Clove, camphor, eucalyptus &amp; mint in muslin</small><div class="bar"><i></i></div></div></div>
+        <div class="step" data-step="1"><span class="n">02</span><div style="flex:1"><b>Sealed tight</b><small>Screw cap locks the strong aroma in</small><div class="bar"><i></i></div></div></div>
+        <div class="step" data-step="2"><span class="n">03</span><div style="flex:1"><b>Ready to inhale</b><small>Unscrew anytime for a cool, clear breath</small><div class="bar"><i></i></div></div></div>
+      </div>
+      <a href="/collections/all" class="btn reveal" data-d="3">Shop the blends <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LATEST PRODUCTS ============ -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="head">
+      <div><span class="pill-label reveal">Latest products</span><h2 class="serif reveal" data-d="1">New to the <em>ritual</em></h2></div>
+      <div class="tabs reveal" id="tabs">
+        <span class="tab-pill" id="tabPill"></span>
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="warm">Warm</button>
+        <button class="tab" data-filter="fresh">Fresh</button>
+        <button class="tab" data-filter="gift">Gift sets</button>
+      </div>
+    </div>
+
+    <div class="products">
+      <!-- Duplicate this card inside your Shopify product loop -->
+      <article class="card reveal" data-cat="warm">
+        <div class="card-media">
+          <span class="badge">✦ New launch</span>
+          <button class="wish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+          <img class="main" src="assets/malabar-card.jpg" alt="AIRA Malabar">
+          <img class="alt" src="assets/malabar-jar.jpg" alt="AIRA Malabar jar">
+        </div>
+        <div class="card-body">
+          <div>
+            <small>Warm Herbal Inhaler</small>
+            <h3>Malabar</h3>
+            <div class="notes"><span>Clove</span><span>Camphor</span><span>Tulsi</span></div>
+            <div class="price">₹649<s>₹749</s></div>
+          </div>
+          <button class="add" data-name="Malabar" data-img="assets/malabar-jar.jpg" aria-label="Add Malabar to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-d="1" data-cat="fresh">
+        <div class="card-media">
+          <span class="badge">★ Bestseller</span>
+          <button class="wish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+          <img class="main" src="assets/nilgiri-card.jpg" alt="AIRA Nilgiri">
+          <img class="alt" src="assets/nilgiri-jar.jpg" alt="AIRA Nilgiri jar">
+        </div>
+        <div class="card-body">
+          <div>
+            <small>Cooling Herbal Inhaler</small>
+            <h3>Nilgiri</h3>
+            <div class="notes"><span>Eucalyptus</span><span>Menthol</span><span>Peppermint</span></div>
+            <div class="price">₹649<s>₹749</s></div>
+          </div>
+          <button class="add" data-name="Nilgiri" data-img="assets/nilgiri-jar.jpg" aria-label="Add Nilgiri to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </article>
+
+      <article class="card reveal" data-d="2" data-cat="gift">
+        <div class="card-media">
+          <span class="badge">🎁 Save 15%</span>
+          <button class="wish" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+          <div class="main" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;transition:opacity .7s,transform 1.2s"><img src="assets/malabar-jar.jpg" alt="" style="position:static"><img src="assets/nilgiri-jar.jpg" alt="" style="position:static"></div>
+          <img class="alt" src="assets/nilgiri.jpg" alt="AIRA Discovery Duo">
+        </div>
+        <div class="card-body">
+          <div>
+            <small>Malabar + Nilgiri</small>
+            <h3>Discovery Duo</h3>
+            <div class="notes"><span>Warm</span><span>Cooling</span><span>Gift box</span></div>
+            <div class="price">₹1,099<s>₹1,298</s></div>
+          </div>
+          <button class="add" data-name="Discovery Duo" data-img="assets/malabar-card.jpg" aria-label="Add Discovery Duo to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>Menthol</span><span>Camphor</span><span>Eucalyptus</span><span>Clove</span><span>Peppermint</span><span>Tulsi</span><span>Breathe easy</span><span>Design the moment</span>
+    <span>Menthol</span><span>Camphor</span><span>Eucalyptus</span><span>Clove</span><span>Peppermint</span><span>Tulsi</span><span>Breathe easy</span><span>Design the moment</span>
+  </div>
+</div>
+
+<!-- ============ BEFORE / AFTER (nasal airway illustration) ============ -->
+<section class="section" id="feel">
+  <div class="container ba-wrap">
+    <div class="reveal">
+      <div class="compare" id="compare" role="slider" aria-label="Before and after: stuffy nose versus clear breathing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+
+        <!-- AFTER: open, cool airflow -->
+        <svg class="after" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="aBg" cx="70%" cy="50%" r="80%"><stop offset="0" stop-color="#f2faf7"/><stop offset=".6" stop-color="#e3f1ec"/><stop offset="1" stop-color="#d4e8e1"/></radialGradient>
+          </defs>
+          <rect width="400" height="340" fill="url(#aBg)"/>
+          <circle class="glow" cx="280" cy="180" r="90" fill="#fff" opacity=".6"/>
+          <!-- head profile -->
+          <path d="M0 0H245C255 50 262 90 262 110C270 135 300 160 322 178C318 188 300 192 284 190C286 198 294 203 292 208C286 212 280 214 282 218C290 222 292 230 286 236C282 248 280 258 270 266C258 280 252 300 252 340H0Z" fill="#f6ddcf"/>
+          <path d="M245 0C255 50 262 90 262 110C270 135 300 160 322 178C318 188 300 192 284 190C286 198 294 203 292 208C286 212 280 214 282 218C290 222 292 230 286 236C282 248 280 258 270 266C258 280 252 300 252 340" fill="none" stroke="#c99a84" stroke-width="2"/>
+          <!-- closed relaxed eye -->
+          <path d="M226 112Q236 120 246 112" stroke="#6b4a3e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <!-- airway: wide, open, calm pink -->
+          <path d="M300 186C280 180 250 170 200 168C168 168 158 186 163 216C167 252 184 282 190 340" fill="none" stroke="#f0c4b6" stroke-width="40" stroke-linecap="round"/>
+          <path d="M300 186C280 180 250 170 200 168C168 168 158 186 163 216C167 252 184 282 190 340" fill="none" stroke="#fdf3ee" stroke-width="30" stroke-linecap="round"/>
+          <!-- cool airflow streams -->
+          <path class="air" d="M380 176C340 178 320 184 300 186C280 180 250 170 200 168C168 168 158 186 163 216C167 252 184 282 190 340" fill="none" stroke="#4f9e8f" stroke-width="3" stroke-linecap="round"/>
+          <path class="air a2" d="M390 196C350 192 320 190 302 190C280 184 250 176 202 175C176 176 168 190 172 216C176 250 190 280 196 340" fill="none" stroke="#8cc7b7" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="air a3" d="M390 160C350 166 322 178 300 182C280 174 250 163 198 162C162 162 150 184 155 216C159 252 176 282 182 340" fill="none" stroke="#b7dccf" stroke-width="2" stroke-linecap="round"/>
+          <!-- cool sparkles -->
+          <g fill="#4f9e8f" opacity=".85">
+            <path class="leaf" d="M352 120l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>
+            <path class="leaf l2" d="M220 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          </g>
+          <!-- eucalyptus + mint leaves -->
+          <g class="leaf"><path d="M340 240q22-18 40-2q-20 18-40 2z" fill="#7fb3a2"/><path d="M340 240h40" stroke="#fff" stroke-opacity=".5"/></g>
+          <g class="leaf l2"><path d="M320 290q16-16 32-4q-16 14-32 4z" fill="#a9cf8f"/></g>
+          <g class="leaf l3"><ellipse cx="365" cy="80" rx="12" ry="7" fill="#9cc4b4" transform="rotate(-30 365 80)"/></g>
+          <!-- open label -->
+          <g font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#2f6f63">
+            <rect x="318" y="214" width="74" height="24" rx="12" fill="#fff" opacity=".9"/>
+            <text x="355" y="230" text-anchor="middle">Open ✓</text>
+          </g>
+        </svg>
+
+        <!-- BEFORE: stuffy, blocked -->
+        <svg class="before" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="340" fill="#e6e3e1"/>
+          <circle cx="280" cy="180" r="90" fill="#f0d6d0" opacity=".6"/>
+          <path d="M0 0H245C255 50 262 90 262 110C270 135 300 160 322 178C318 188 300 192 284 190C286 198 294 203 292 208C286 212 280 214 282 218C290 222 292 230 286 236C282 248 280 258 270 266C258 280 252 300 252 340H0Z" fill="#e2d2cb"/>
+          <path d="M245 0C255 50 262 90 262 110C270 135 300 160 322 178C318 188 300 192 284 190C286 198 294 203 292 208C286 212 280 214 282 218C290 222 292 230 286 236C282 248 280 258 270 266C258 280 252 300 252 340" fill="none" stroke="#a8948c" stroke-width="2"/>
+          <!-- red, irritated nose tip -->
+          <circle cx="306" cy="178" r="14" fill="#e79a8c" opacity=".55"/>
+          <!-- tired eye -->
+          <path d="M226 114H246" stroke="#5c4a44" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M228 121Q236 125 244 121" stroke="#b19c94" stroke-width="1.6" fill="none"/>
+          <!-- airway: swollen walls, narrow channel -->
+          <path d="M300 186C280 180 250 170 200 168C168 168 158 186 163 216C167 252 184 282 190 340" fill="none" stroke="#d98c80" stroke-width="40" stroke-linecap="round"/>
+          <path d="M300 186C280 180 250 170 200 168C168 168 158 186 163 216C167 252 184 282 190 340" fill="none" stroke="#c4746a" stroke-width="22" stroke-linecap="round" opacity=".6"/>
+          <path d="M300 186C280 180 250 170 200 168C168 168 158 186 163 216C167 252 184 282 190 340" fill="none" stroke="#f6e1dc" stroke-width="5" stroke-linecap="round"/>
+          <!-- congestion blobs -->
+          <g fill="#d9cf9e" stroke="#bfb37c" stroke-width="1.2" class="clog">
+            <ellipse cx="262" cy="176" rx="11" ry="8"/>
+            <ellipse cx="214" cy="168" rx="13" ry="9"/>
+            <ellipse cx="170" cy="196" rx="9" ry="12"/>
+            <ellipse cx="172" cy="244" rx="8" ry="10"/>
+          </g>
+          <!-- blocked air -->
+          <path class="air stuck" d="M390 186C360 186 340 186 318 186" fill="none" stroke="#9a8f8a" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="#c4746a" stroke-width="3" stroke-linecap="round"><path d="M322 200l10 10M332 200l-10 10"/></g>
+          <!-- haze -->
+          <g fill="#fff" opacity=".35" class="scribble"><circle cx="90" cy="80" r="40"/><circle cx="140" cy="60" r="28"/><circle cx="60" cy="140" r="30"/></g>
+          <g font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#8c3f35">
+            <rect x="40" y="282" width="86" height="24" rx="12" fill="#fff" opacity=".9"/>
+            <text x="83" y="298" text-anchor="middle">Blocked ✕</text>
+          </g>
+        </svg>
+
+        <span class="tag l">Before · Stuffy</span>
+        <span class="tag r">After · Clear</span>
+        <div class="handle"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+      </div>
+      <p class="ba-note">Illustration only. For nasal comfort; not a medical treatment.</p>
+    </div>
+
+    <div class="ba-copy">
+      <span class="pill-label reveal">Before · After</span>
+      <h2 class="serif reveal" data-d="1">From stuffy<br>to <em>breathe easy.</em></h2>
+      <p class="reveal" data-d="2">Drag the slider. Menthol, camphor and eucalyptus give a strong cooling sensation that helps your nose feel open and breathing feel easier, plus a quick refresh when you're tired.</p>
+      <div class="mood reveal" data-d="3">
+        <div class="mood-row"><span>Cooling</span><div class="track"><i id="mCalm"></i></div><span id="vCalm"></span></div>
+        <div class="mood-row"><span>Freshness</span><div class="track"><i id="mFocus"></i></div><span id="vFocus"></span></div>
+        <div class="mood-row"><span>Airflow</span><div class="track"><i id="mPres"></i></div><span id="vPres"></span></div>
+      </div>
+      <a href="/collections/all" class="btn reveal">Find your blend <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INGREDIENTS ============ -->
+<section class="section ing-sec">
+  <div class="container">
+    <div class="head">
+      <div><span class="pill-label reveal">What's inside</span><h2 class="serif reveal" data-d="1">Aromatic plants, <em>nothing else</em></h2></div>
+      <p class="reveal" data-d="2">Strong-smelling natural ingredients, wrapped in muslin inside a glass jar.</p>
+    </div>
+    <div class="ing-grid">
+      <div class="ing reveal"><div class="ing-ic">❄</div><h4>Menthol</h4><p>Strong cooling sensation that helps nasal passages feel open.</p><span class="in">Nilgiri</span></div>
+      <div class="ing reveal" data-d="1"><div class="ing-ic">◇</div><h4>Camphor</h4><p>Cooling and sharp, so breathing feels easier.</p><span class="in">Malabar · Nilgiri</span></div>
+      <div class="ing reveal" data-d="2"><div class="ing-ic">🌿</div><h4>Eucalyptus</h4><p>From the Nilgiri hills. Helps clear that stuffy feeling.</p><span class="in">Nilgiri</span></div>
+      <div class="ing reveal"><div class="ing-ic">✦</div><h4>Clove</h4><p>Warm and soothing, with a deep spiced aroma.</p><span class="in">Malabar</span></div>
+      <div class="ing reveal" data-d="1"><div class="ing-ic">🍃</div><h4>Peppermint</h4><p>Bright and fresh for a quick mental refresh.</p><span class="in">Nilgiri</span></div>
+      <div class="ing reveal" data-d="2"><div class="ing-ic">❀</div><h4>Tulsi</h4><p>Holy basil, a soothing herb in Indian homes.</p><span class="in">Malabar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO USE + SAFETY ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container howto">
+    <div class="how-card reveal">
+      <span class="pill-label">How to use</span>
+      <h2 class="serif">Unscrew. <em>Inhale.</em> Close.</h2>
+      <div class="how-steps">
+        <div class="hs"><span>1</span><b>Unscrew the cap</b><small>Lift the jar close to your nose.</small></div>
+        <div class="hs"><span>2</span><b>Inhale deeply</b><small>Breathe in slowly through your nose, 2–3 times.</small></div>
+        <div class="hs"><span>3</span><b>Close &amp; repeat</b><small>Close tightly. Use a few times a day as needed.</small></div>
+      </div>
+    </div>
+    <div class="safety reveal" data-d="1">
+      <div class="s-ic">!</div>
+      <h4>Good to know</h4>
+      <ul>
+        <li>For external use only. Do not eat.</li>
+        <li>Not recommended for children under 2 years.</li>
+        <li>For minor nasal stuffiness and a quick refresh. Not a medical treatment.</li>
+        <li>If symptoms are persistent or severe, please see a doctor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LATEST BLOG ============ -->
+<section class="section" style="padding-top:2rem">
+  <div class="container">
+    <div class="head">
+      <div><span class="pill-label reveal">The Journal</span><h2 class="serif reveal" data-d="1">Latest from the <em>blog</em></h2></div>
+      <a href="/blogs/journal" class="btn light reveal">All stories <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+    <div class="blog">
+      <a href="/blogs/journal/spice-route" class="post big reveal">
+        <div class="pm"><img src="assets/blog-cinnamon.jpg" alt="Cinnamon sticks"></div>
+        <div class="pb"><div class="meta"><b>Ingredients</b>Nov 28, 2026 · 6 min</div><h3>Menthol, camphor &amp; eucalyptus: what each one does</h3><p>A simple guide to the cooling plant aromatics in every AIRA jar, and why they feel so refreshing.</p><span class="read">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a href="/blogs/journal/one-minute-ritual" class="post reveal" data-d="1">
+        <div class="pm"><img src="assets/blog-herb.jpg" alt="Mint and lemongrass"></div>
+        <div class="pb"><div class="meta"><b style="background:var(--sage);color:var(--teal)">Rituals</b>Nov 20, 2026</div><h3>Stuffy nose at your desk? A 30-second reset</h3><span class="read">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a href="/blogs/journal/star-anise" class="post reveal" data-d="2">
+        <div class="pm"><img src="assets/blog-spice.jpg" alt="Star anise and clove"></div>
+        <div class="pb"><div class="meta"><b>Botanicals</b>Nov 12, 2026</div><h3>Clove &amp; tulsi: the warm side of herbal inhalers</h3><span class="read">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="container" style="padding-bottom:2rem">
+  <div class="nl reveal">
+    <div class="blob b1" style="background:#f1c9b3;left:-100px;top:-120px;width:360px;height:360px"></div>
+    <div class="blob b2" style="background:#bcdccd;right:-80px;bottom:-140px;width:360px;height:360px"></div>
+    <div style="position:relative;z-index:2">
+      <span class="pill-label">Join the circle</span>
+      <h2 class="serif">Breathe in <em>10% off</em></h2>
+      <p>New blends, slow rituals and early access, a few times a month.</p>
+      <!-- Shopify: wrap with {% form 'customer' %} and name="contact[email]" -->
+      <form class="nl-form" onsubmit="event.preventDefault();this.querySelector('input').value='';showToast('You\'re on the list ✦')">
+        <input type="email" placeholder="Your email address" required aria-label="Email">
+        <button class="btn" type="submit">Subscribe <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a href="/" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 4c-6 6 4 9-2 15s-9 4-9 10"/><path d="M20 30c-5-2-7-7-4-11 3 3 8 3 10 0 3 5 0 10-6 11z"/><path d="M20 30v6"/></svg><b>AIRA</b></a>
+        <p class="about">Natural herbal inhalers for nasal comfort and a quick refresh. For external use only.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Shop</h5><ul><li><a href="/collections/all">All products</a></li><li><a href="/products/malabar">Malabar</a></li><li><a href="/products/nilgiri">Nilgiri</a></li><li><a href="/products/discovery-duo">Discovery Duo</a></li></ul></div>
+      <div><h5>About</h5><ul><li><a href="/pages/about">Our story</a></li><li><a href="#ritual">The ritual</a></li><li><a href="/blogs/journal">Journal</a></li><li><a href="/pages/contact">Contact</a></li></ul></div>
+      <div><h5>Support</h5><ul><li><a href="/pages/faq">FAQs</a></li><li><a href="/policies/shipping-policy">Shipping</a></li><li><a href="/policies/refund-policy">Returns</a></li><li><a href="/policies/privacy-policy">Privacy</a></li></ul></div>
+    </div>
+    <div class="big-word">AIRA</div>
+    <div class="copy"><span>© 2026 AIRA Sensory Wellness</span><span>Design the moment ✦</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><img id="toastImg" alt=""><span id="toastMsg"></span></div>
+
+<script>
+/* ---------- Preloader ---------- */
+addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),1900));
+setTimeout(()=>document.getElementById('loader').classList.add('done'),4000);
+
+/* ---------- Cursor ---------- */
+(()=>{const c=document.getElementById('cursor');if(matchMedia('(pointer:coarse)').matches)return;
+let x=0,y=0,cx=0,cy=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+(function f(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx-c.offsetWidth/2}px,${cy-c.offsetHeight/2}px)`;requestAnimationFrame(f)})();
+document.querySelectorAll('a,button,.compare').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('big'));el.addEventListener('pointerleave',()=>c.classList.remove('big'))});})();
+
+/* ---------- Header hide on scroll down ---------- */
+let lastY=0;const header=document.getElementById('header');
+addEventListener('scroll',()=>{const y=scrollY;header.classList.toggle('hide',y>lastY&&y>300);lastY=y},{passive:true});
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+
+/* ---------- Magnetic buttons ---------- */
+if(!matchMedia('(pointer:coarse)').matches){
+  document.querySelectorAll('.btn,.add,.arrow').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+    b.addEventListener('pointerleave',()=>b.style.transform='');
+  });
+}
+
+/* ---------- Hero slider ---------- */
+(()=>{
+  const slides=[...document.querySelectorAll('.slide')],dw=document.getElementById('dots');let i=0,t;
+  slides.forEach((_,n)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Slide '+(n+1));d.innerHTML='<i></i>';d.onclick=()=>go(n);dw.appendChild(d)});
+  const dots=[...dw.children];
+  function go(n){slides[i].classList.remove('active');dots[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');void dots[i].offsetWidth;dots[i].classList.add('active');clearTimeout(t);t=setTimeout(()=>go(i+1),6000)}
+  document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
+  const h=document.getElementById('hero');let sx=0;
+  h.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  h.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1))});
+  // mouse parallax on media
+  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+    document.querySelectorAll('.slide.active .chip').forEach((c,k)=>c.style.translate=`${px*(k?-30:30)}px ${py*(k?-20:20)}px`)});
+  go(0);
+})();
+
+/* ---------- Reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Jar filling animation ---------- */
+(()=>{
+  const NS='http://www.w3.org/2000/svg',stage=document.getElementById('fillStage'),pg=document.getElementById('particles'),
+        lvl=document.getElementById('fillLevel'),wave=lvl.children,lid=document.getElementById('lid'),label=document.getElementById('label'),
+        spark=document.getElementById('spark'),pct=document.getElementById('pct'),steps=[...document.querySelectorAll('.step')];
+  const themes=[
+    {name:'Malabar',c1:'#b07a5c',c2:'#6e4335',label:'#6e4335',bits:['#8a4f36','#5a2f24','#b9874f','#7b3f2c'],cls:''},
+    {name:'Nilgiri',c1:'#9cc4a4',c2:'#4f7f78',label:'#3f6a64',bits:['#6fa37f','#a8cf86','#4f7f78','#c9dcb0'],cls:'nilgiri'}
+  ];
+  let th=0,start=null,parts=[],lastSpawn=0,running=false;
+  const CYCLE=8200,FILL_END=3600,LID_END=4500,LABEL_END=5200,FADE=7400;
+  const TOP=165,BOTTOM=352; // fill y range (top of filled level → empty)
+  const ease=t=>1-Math.pow(1-t,3), back=t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+  function applyTheme(){const T=themes[th];document.getElementById('fg1').setAttribute('stop-color',T.c1);document.getElementById('fg2').setAttribute('stop-color',T.c2);
+    document.getElementById('labelBg').setAttribute('fill',T.label);document.getElementById('labelName').textContent=T.name.toUpperCase();
+    document.getElementById('fillName').textContent='Now filling · '+T.name;stage.classList.toggle('nilgiri',!!T.cls)}
+  function makeBit(){
+    const T=themes[th],col=T.bits[Math.random()*T.bits.length|0],kind=Math.random()*4|0,g=document.createElementNS(NS,'g');let s;
+    if(th===0){ // spices: cinnamon, clove, star anise, nutmeg
+      if(kind===0){s=`<rect x="-14" y="-4" width="28" height="8" rx="4" fill="${col}"/><rect x="-14" y="-4" width="28" height="3" rx="1.5" fill="#fff" opacity=".18"/>`}
+      else if(kind===1){s=`<rect x="-1.6" y="-8" width="3.2" height="12" rx="1.5" fill="#4a2620"/><circle cx="0" cy="-9" r="4" fill="#5a2f24"/>`}
+      else if(kind===2){s=`<path d="M0-9 2.4-3 9-3 3.6 1 5.6 8 0 4-5.6 8-3.6 1-9-3-2.4-3z" fill="#6b3527"/>`}
+      else{s=`<rect x="-5" y="-5" width="10" height="10" rx="2" fill="#f4f1ea" stroke="#d8d0c2" transform="rotate(20)"/>`}
+    }else{ // herbs: mint leaf, lemongrass, small leaf, sprig
+      if(kind===0){s=`<path d="M-10 0Q0-10 10 0Q0 10-10 0z" fill="${col}"/><path d="M-9 0H9" stroke="#fff" stroke-opacity=".5"/>`}
+      else if(kind===1){s=`<ellipse rx="12" ry="7" fill="#8fb3a6"/><path d="M-11 0H11" stroke="#fff" stroke-opacity=".4"/>`}
+      else if(kind===2){s=`<path d="M-6 0Q0-7 6 0Q0 7-6 0z" fill="${col}"/>`}
+      else{s=`<circle r="4" fill="${col}"/>`}
+    }
+    g.innerHTML=s;pg.appendChild(g);
+    return {el:g,x:150+Math.random()*100,y:-20-Math.random()*40,vy:1+Math.random()*1.5,vx:(Math.random()-.5)*.6,r:Math.random()*360,vr:(Math.random()-.5)*8}
+  }
+  function frame(ts){
+    if(!running){start=null;return}
+    if(start===null){start=ts;lastSpawn=ts;applyTheme()}
+    const t=ts-start;
+    // fill level
+    const fp=Math.min(1,Math.max(0,(t-400)/(FILL_END-400)));
+    const level=BOTTOM-(BOTTOM-TOP)*ease(fp);
+    const wx=-((ts/14)%100);
+    for(const w of wave)w.setAttribute('transform',`translate(${wx},0)`);
+    lvl.setAttribute('transform',`translate(0,${level-8})`);
+    pct.textContent=Math.round(ease(fp)*100);
+    // particles
+    if(t<FILL_END-300&&ts-lastSpawn>70){parts.push(makeBit());lastSpawn=ts}
+    parts=parts.filter(p=>{p.vy+=.18;p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;
+      if(p.x<128)p.vx=Math.abs(p.vx);if(p.x>272)p.vx=-Math.abs(p.vx);
+      if(p.y>level+4){p.el.remove();return false}
+      p.el.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${p.r})`);return true});
+    // lid drop
+    const lp=Math.min(1,Math.max(0,(t-FILL_END)/(LID_END-FILL_END)));
+    const ly=-200*(1-(lp?back(lp):0));
+    const twist=lp>=1?Math.sin(Math.min(1,(t-LID_END)/400)*Math.PI)*-4:0;
+    lid.setAttribute('transform',`translate(0,${ly}) rotate(${twist} 200 127)`);
+    // label wrap
+    const lb=Math.min(1,Math.max(0,(t-LID_END)/(LABEL_END-LID_END)));
+    label.style.transform=`scaleX(${ease(lb)})`;
+    spark.setAttribute('opacity',lb>=1&&t<FADE?(.6+.4*Math.sin(t/180)):0);
+    // steps
+    const prog=[fp,lp,lb];
+    steps.forEach((s,k)=>{s.classList.toggle('on',k===(lb>0?2:lp>0?1:0)&&t<FADE);s.querySelector('.bar i').style.width=(prog[k]*100)+'%'});
+    // reset / fade
+    if(t>FADE){const f=Math.min(1,(t-FADE)/(CYCLE-FADE));lid.setAttribute('transform',`translate(0,${-220*ease(f)})`);label.style.transform=`scaleX(${1-ease(f)})`;lvl.setAttribute('transform',`translate(0,${level-8+(BOTTOM-level+20)*ease(f)})`);pct.textContent=Math.round(100*(1-f))}
+    if(t>CYCLE){start=ts;th=(th+1)%themes.length;applyTheme()}
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!running){running=true;requestAnimationFrame(frame)}else if(!e.isIntersecting){running=false}}),{threshold:.25}).observe(stage);
+})();
+
+/* ---------- Product tabs with sliding pill ---------- */
+(()=>{const pill=document.getElementById('tabPill'),tabs=[...document.querySelectorAll('.tab')];
+  const move=t=>{pill.style.left=t.offsetLeft+'px';pill.style.width=t.offsetWidth+'px'};
+  addEventListener('load',()=>move(document.querySelector('.tab.active')));move(tabs[0]);
+  tabs.forEach(t=>t.onclick=()=>{document.querySelector('.tab.active').classList.remove('active');t.classList.add('active');move(t);
+    const f=t.dataset.filter;document.querySelectorAll('.card').forEach(c=>{const s=f==='all'||c.dataset.cat===f;c.classList.toggle('hide',!s);
+      if(s)c.animate([{opacity:0,transform:'translateY(24px) scale(.97)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.22,.61,.36,1)'})})});
+})();
+
+/* ---------- Wishlist ---------- */
+document.querySelectorAll('.wish').forEach(w=>w.onclick=e=>{e.preventDefault();w.classList.toggle('on');w.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'})});
+
+/* ---------- Add to cart (demo) ----------
+   Shopify: fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:VARIANT_ID,quantity:1})}) */
+let count=0;const cc=document.getElementById('cartCount');
+function showToast(msg,img){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;const im=document.getElementById('toastImg');
+  im.style.display=img?'block':'none';if(img)im.src=img;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{
+  const r=b.getBoundingClientRect(),c=cc.getBoundingClientRect(),f=document.createElement('img');
+  f.src=b.dataset.img;f.className='fly';f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);
+  header.classList.remove('hide');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=c.left-14+'px';f.style.top=c.top-14+'px';f.style.width=f.style.height='20px';f.style.opacity='.4'}));
+  setTimeout(()=>{f.remove();cc.textContent=++count;cc.classList.remove('bump');void cc.offsetWidth;cc.classList.add('bump');showToast(b.dataset.name+' added to cart',b.dataset.img)},850);
+});
+
+/* ---------- Before / After ---------- */
+(()=>{
+  const box=document.getElementById('compare');let drag=false;
+  const bars=[['mCalm','vCalm',.9],['mFocus','vFocus',.75],['mPres','vPres',1]];
+  const set=p=>{p=Math.max(0,Math.min(100,p));box.style.setProperty('--pos',p+'%');box.setAttribute('aria-valuenow',Math.round(p));
+    // more of "after" visible (slider moved left) → higher mood
+    const a=(100-p);bars.forEach(([m,v,k])=>{const val=Math.round(15+a*.8*k);document.getElementById(m).style.width=val+'%'})};
+  const fromX=x=>{const r=box.getBoundingClientRect();set((x-r.left)/r.width*100)};
+  box.addEventListener('pointerdown',e=>{drag=true;box.setPointerCapture(e.pointerId);fromX(e.clientX)});
+  box.addEventListener('pointermove',e=>drag&&fromX(e.clientX));
+  box.addEventListener('pointerup',()=>drag=false);
+  box.addEventListener('keydown',e=>{const v=+box.getAttribute('aria-valuenow');if(e.key==='ArrowLeft')set(v-5);if(e.key==='ArrowRight')set(v+5)});
+  set(50);
+  new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){o.disconnect();let t0=null;
+    const st=ts=>{t0??=ts;const k=(ts-t0)/2200;if(k<1&&!drag){set(50+Math.sin(k*Math.PI*2)*32);requestAnimationFrame(st)}else if(!drag)set(50)};requestAnimationFrame(st)}}),{threshold:.6}).observe(box);
+})();
+</script>
+</body>
+</html>
